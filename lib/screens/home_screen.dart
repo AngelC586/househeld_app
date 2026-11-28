@@ -1217,60 +1217,62 @@ class _HomeScreenState extends State<HomeScreen> {
                           );
                         }
 
-                        return StreamBuilder<List<HouseholdTask>>(
-                          key: ValueKey(currentMember.memberRole),
-                          stream: _tasksForRole(currentMember.memberRole),
-                          builder: (context, tasksSnapshot) {
-                            if (tasksSnapshot.hasError) {
-                              return _loadError(
-                                'Unable to load household tasks.',
-                              );
-                            }
-
-                            if (!tasksSnapshot.hasData) return _loading();
-
-                            return StreamBuilder<List<PantryItem>>(
-                              stream: _pantryStream,
-                              builder: (context, pantrySnapshot) {
-                                if (pantrySnapshot.hasError) {
+                        return StreamBuilder<List<GroceryList>>(
+                          stream: _groceryStream,
+                          builder: (context, grocerySnapshot) {
+                            return StreamBuilder<List<HouseholdTask>>(
+                              key: ValueKey(currentMember.memberRole),
+                              stream: _tasksForRole(currentMember.memberRole),
+                              builder: (context, tasksSnapshot) {
+                                if (tasksSnapshot.hasError) {
                                   return _loadError(
-                                    'Unable to load Pantry items.',
+                                    'Unable to load household tasks.',
                                   );
                                 }
 
-                                if (!pantrySnapshot.hasData) {
+                                if (!tasksSnapshot.hasData) {
                                   return _loading();
                                 }
 
-                                return StreamBuilder<List<StuffItem>>(
-                                  stream: _sharedStuffStream,
-                                  builder: (context, sharedSnapshot) {
-                                    if (sharedSnapshot.hasError) {
+                                return StreamBuilder<List<PantryItem>>(
+                                  stream: _pantryStream,
+                                  builder: (context, pantrySnapshot) {
+                                    if (pantrySnapshot.hasError) {
                                       return _loadError(
-                                        'Unable to load household Stuff.',
+                                        'Unable to load Pantry items.',
                                       );
                                     }
 
-                                    if (!sharedSnapshot.hasData) {
+                                    if (!pantrySnapshot.hasData) {
                                       return _loading();
                                     }
 
                                     return StreamBuilder<List<StuffItem>>(
-                                      stream: _privateStuffStream,
-                                      builder: (context, privateSnapshot) {
-                                        if (privateSnapshot.hasError) {
+                                      stream: _sharedStuffStream,
+                                      builder: (context, sharedSnapshot) {
+                                        if (sharedSnapshot.hasError) {
                                           return _loadError(
-                                            'Unable to load private Stuff.',
+                                            'Unable to load household Stuff.',
                                           );
                                         }
 
-                                        if (!privateSnapshot.hasData) {
+                                        if (!sharedSnapshot.hasData) {
                                           return _loading();
                                         }
 
-                                        return StreamBuilder<List<GroceryList>>(
-                                          stream: _groceryStream,
-                                          builder: (context, grocerySnapshot) {
+                                        return StreamBuilder<List<StuffItem>>(
+                                          stream: _privateStuffStream,
+                                          builder: (context, privateSnapshot) {
+                                            if (privateSnapshot.hasError) {
+                                              return _loadError(
+                                                'Unable to load private Stuff.',
+                                              );
+                                            }
+
+                                            if (!privateSnapshot.hasData) {
+                                              return _loading();
+                                            }
+
                                             return _buildDashboard(
                                               members: members,
                                               tasks: tasksSnapshot.data!,
