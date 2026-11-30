@@ -46,7 +46,7 @@ HouseHeld works by allowing users to create and join a ‘Household’. Each mem
 ‘Manager’, ‘Member’, and ‘Child’, each with their own preset permissions for they can and cannot change in the household. 
 The app features a variety of lists for each household, including Tasks, Pantry, Household Items, and Grocery Lists.
 
-For an early demo of our database design, see [DATABASE.md](docs/DATABASE.md).
+For an early demo of our database design, see [DATABASE.md](Docs/DATABASE.md).
 
 Our app was built using two primary tools: the Flutter Cross-Platform Framework and Google Firebase.
 
@@ -58,7 +58,7 @@ utilize Flutter's UI tools and for the business logic and overall functionality 
 
 Google’s Firebase is a backend-as-a-service platform with many backend services for mobile apps. 
 We made use of Cloud Firestore for our real-time, NoSQL cloud database, and Firebase Authentication for our user account and authentication needs.
-For a more in-depth look at how we used Firebase Authentication for *HouseHeld's* authentication flow, see  [AUTHENTICATION.md](docs/AUTHENTICATION.md).
+For a more in-depth look at how we used Firebase Authentication for *HouseHeld's* authentication flow, see  [AUTHENTICATION.md](Docs/AUTHENTICATION.md).
 
 # Discussion & Future Work
 
